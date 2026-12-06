@@ -1,0 +1,55 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Файлы с секретами (НИКОГДА не коммитьте токены!)
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# VS Code
+.vscode/
+*.code-workspace
+.history/
+
+# Логи и базы данных
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Файлы с токенами (если случайно создали)
+token.txt
+bot_token.txt
+*.token
+
+# Директории с зависимостями (кроме requirements.txt)
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Директория с бэкапами
+*.bak
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

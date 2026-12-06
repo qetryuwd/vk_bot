@@ -1,0 +1,20 @@
+deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - which ssh-agent || (apt-get update -y && apt-get install openssh-client -y)
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | ssh-add -
+    - mkdir -p ~/.ssh && ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+  script:
+    - ssh $SERVER_USER@$SERVER_IP "
+        cd /home/nikitos/py-bot/monitoring-py-bot &&
+        git pull &&
+        source venv/bin/activate || python3 -m venv venv && source venv/bin/activate &&
+        pip install -r requirements.txt &&
+        sudo systemctl restart memory-bot
+      "
+  tags:
+    - test
+  only:
+    - main
